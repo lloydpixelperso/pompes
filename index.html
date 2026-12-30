@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pompes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Comptez vos pompes d’un simple toucher.">
+<meta name="theme-color" content="#141210">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pompes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+<script src="version.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+<p id="problem" class="problem" role="alert" hidden></p>
+
+<main id="counter" class="screen counter">
+  <h1 class="sr-only">Compteur de pompes</h1>
+  <header class="bar bar-two-rows">
+    <button id="finish" class="bar-btn bar-main" type="button" hidden>Terminer</button>
+    <button id="open-history" class="bar-btn" type="button">Historique</button>
+    <button id="undo" class="bar-btn" type="button" disabled>Annuler</button>
+    <div class="toggles">
+      <button id="sound" class="bar-btn" type="button" aria-label="Bip" aria-pressed="true">Bip : oui</button>
+      <button id="voice" class="bar-btn" type="button" aria-label="Compter à voix haute" aria-pressed="false">Compter à voix haute : non</button>
+    </div>
+  </header>
+  <button id="surface" class="surface" type="button" aria-label="Ajouter une pompe" disabled>
+    <span class="number"><span id="count" data-digits="1">0</span></span>
+    <span id="pad" class="pad"><span id="pad-label">Touchez pour commencer</span></span>
+  </button>
+  <p id="spoken" class="sr-only" role="status"></p>
+</main>
+
+<main id="history" class="screen history" hidden>
+  <header class="bar">
+    <button id="close-history" class="bar-btn" type="button">Retour</button>
+    <h1 id="history-title" tabindex="-1">Historique</h1>
+  </header>
+  <div class="scroll">
+    <dl class="totals">
+      <div><dt>Aujourd’hui</dt><dd id="total-today">0</dd></div>
+      <div><dt>Semaine</dt><dd id="total-week">0</dd></div>
+      <div><dt>Record</dt><dd id="total-best">0</dd></div>
+    </dl>
+
+    <h2>Séances</h2>
+    <p id="empty" class="note">Aucune séance pour l’instant. Revenez au compteur et touchez l’écran à chaque pompe. La séance s’affichera ici quand vous appuierez sur Terminer.</p>
+    <ul id="sessions" class="sessions"></ul>
+
+    <h2>Sauvegarde</h2>
+    <p class="note">Vos séances sont enregistrées uniquement sur ce téléphone. Pensez à faire une sauvegarde de temps en temps, par exemple dans Fichiers ou dans un e-mail à vous-même.</p>
+    <div class="actions">
+      <button id="export" class="btn" type="button">Sauvegarder</button>
+      <button id="import" class="btn" type="button">Restaurer une sauvegarde</button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="backup-result" class="result" role="status"></p>
+
+    <h2 id="gap-title">Doubles touches</h2>
+    <p class="note">Si une pompe compte double, choisissez Long. Si des pompes rapides ne sont pas comptées, choisissez Court.</p>
+    <div class="choices" role="radiogroup" aria-labelledby="gap-title">
+      <label><input type="radio" name="gap" value="200"><span>Court</span></label>
+      <label><input type="radio" name="gap" value="300"><span>Normal</span></label>
+      <label><input type="radio" name="gap" value="500"><span>Long</span></label>
+    </div>
+
+    <p id="version" class="version"></p>
+  </div>
+</main>
+
+<dialog id="resume-dialog" aria-labelledby="resume-title">
+  <h2 id="resume-title">Reprendre la séance ?</h2>
+  <p id="resume-text"></p>
+  <div class="actions">
+    <button id="resume" class="btn btn-main" type="button">Reprendre</button>
+    <button id="resume-finish" class="btn" type="button">La terminer</button>
+  </div>
+</dialog>
+
+<dialog id="summary-dialog" aria-labelledby="summary-title">
+  <h2 id="summary-title">Séance terminée</h2>
+  <p class="summary-reps"><strong id="summary-reps"></strong> <span id="summary-word"></span></p>
+  <p id="summary-time" class="summary-time"></p>
+  <div class="actions">
+    <button id="done" class="btn btn-main" type="button">OK</button>
+    <button id="keep-going" class="btn" type="button">Continuer la séance</button>
+  </div>
+</dialog>
+
+<dialog id="delete-dialog" aria-labelledby="delete-title">
+  <h2 id="delete-title">Supprimer cette séance ?</h2>
+  <p id="delete-text"></p>
+  <div class="actions">
+    <button id="delete-yes" class="btn btn-danger" type="button">Supprimer</button>
+    <button id="delete-no" class="btn" type="button">La garder</button>
+  </div>
+</dialog>
+
+<noscript>JavaScript doit être activé pour utiliser cette application.</noscript>
+</body>
+</html>
